@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Plan nagrań Jera Clinic</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Prata&display=swap">
+<style>
+/* VOICE: spokojny, ciepły, jak instrukcja od koleżanki z gabinetu.
+   IDEA: karta scenariusza na plan zdjęciowy w jasnym gabinecie z łukami.
+   PICTURE: sama lista scen z odhaczaniem i prompter, nic obok.
+   COLOUR and TYPE: jasny beż i złoto jak plan nagrań Arbon, zawsze jasny motyw; Prata + Poppins.
+   LAYOUT: jedna kolumna do 640px, zakładki rolek, przyklejony pasek postępu. */
+:root,:root[data-theme=dark],:root[data-theme=light]{color-scheme:light;
+--bg:#efe6d8;--panel:#fbf7ef;--line:#d9c9b0;--ink:#2a211b;--muted:#6e5d4d;--acc:#96703d;--accbg:#c9a668;--ok:#4f8a5b;--okbg:#f1f6ee;
+--display:"Prata",Georgia,serif;--body:"Poppins",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--body);overflow-x:clip;padding-block:22px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:640px;margin:0 auto}
+.kick{font:500 14px/1.3 var(--body);color:var(--acc)}
+h1{font:400 clamp(28px,7vw,36px)/1.15 var(--display);margin:6px 0 10px;text-wrap:balance}
+.lead{margin:0 0 18px;color:var(--muted);font-size:15px}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px 18px;margin:0 0 14px}
+.how h2{font:400 20px/1.2 var(--display);margin:0 0 8px}
+.how ul,.how ol{margin:0;padding-left:20px;font-size:15px}.how li+li{margin-top:7px}
+.intro{border-color:var(--acc)}
+.places{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px;margin-top:10px}
+.place{border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}.place b{font-family:var(--display);font-size:20px;color:var(--acc);margin-right:6px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 0 6px;margin:6px 0 8px}
+.tab{flex:none;scroll-snap-align:start;font:600 14px/1.2 var(--body);padding:12px 14px;min-height:44px;border-radius:14px;border:1.5px solid var(--line);background:var(--panel);color:var(--muted);cursor:pointer;text-align:left}
+.tab[aria-selected=true]{background:var(--ink);color:#f6eee0;border-color:var(--ink)}
+.tab small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:2px}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:8px 0 10px}
+.track{height:8px;border-radius:99px;background:var(--line);overflow:hidden}.fill{height:100%;width:0;background:var(--acc);transition:width .25s}
+@media (prefers-reduced-motion:reduce){.fill{transition:none}}
+.count{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:6px}
+button{font:600 14px/1.1 var(--body);border:0;border-radius:99px;padding:13px 18px;min-height:44px;cursor:pointer;background:var(--ink);color:#f6eee0}
+button.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+button.acc{background:var(--accbg);color:#241a10}
+button:focus-visible,input:focus-visible,.tab:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.full{background:var(--panel);border:1.5px solid var(--acc);border-radius:20px;padding:18px;margin:4px 0 18px}
+.full h2,.send h2{font:400 20px/1.25 var(--display);margin:0 0 4px}
+.full p.s,.send p{margin:0 0 12px;color:var(--muted);font-size:14px}
+.fulltext{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;font-size:16px;line-height:1.6;white-space:pre-wrap;max-height:300px;overflow:auto}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:18px;margin:0 0 14px}
+.card.done{border-color:var(--ok);background:var(--okbg)}
+.head label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+input[type=checkbox]{appearance:none;-webkit-appearance:none;flex:none;width:28px;height:28px;border-radius:8px;border:2px solid var(--acc);background:var(--panel);cursor:pointer;margin:2px 0 0;display:grid;place-content:center}
+input[type=checkbox]:checked{background:var(--ok);border-color:var(--ok)}
+input[type=checkbox]:checked::after{content:"";width:8px;height:14px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+h3.t{font:400 20px/1.25 var(--display);margin:0}
+.tag{display:block;font:500 13px/1.3 var(--body);color:var(--acc);margin-bottom:4px}
+.say{margin:14px 0 0;padding:14px;border-radius:14px;background:#fff;border:1px dashed var(--accbg);font-size:17px;line-height:1.6;white-space:pre-wrap}
+h4{font:600 14px/1.2 var(--body);color:var(--muted);margin:18px 0 8px}
+.card ul{margin:0;padding-left:18px;font-size:15px}.card li+li{margin-top:6px}
+.shots{list-style:none;padding:0!important;display:grid;gap:10px}
+.shots label{display:flex;gap:12px;align-items:flex-start;cursor:pointer;font-size:15px}
+.shots input[type=checkbox]{width:24px;height:24px;border-radius:7px;margin-top:1px}
+.screen{display:inline-block;margin-top:12px;padding:9px 13px;border:1.5px solid var(--acc);border-radius:12px;color:var(--acc);font:500 14px/1.5 var(--body)}
+.alt{margin-top:14px;padding:12px 14px;border-radius:14px;background:#f6efe2;border:1px solid var(--line)}.alt h4{margin:0 0 6px;color:var(--acc)}.alt p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.screen::before{content:"Napis na ekranie: ";color:var(--muted);font-weight:400}
+.shot p{margin:8px 0 0;font-size:15px}.shot p b{font-weight:600}
+.num{font:600 30px/1 var(--display);color:var(--acc);min-width:28px}
+.send{background:var(--panel);border:1.5px solid var(--ok);border-radius:20px;padding:16px 18px;margin:18px 0 14px}
+a.btn{display:inline-flex;align-items:center;min-height:44px;font:600 14px/1.1 var(--body);border-radius:99px;padding:13px 18px;background:var(--ok);color:#fff;text-decoration:none}
+details.rep{margin-top:10px;font-size:14px;color:var(--muted)}details.rep pre{white-space:pre-wrap;margin:8px 0 0;font:400 14px/1.5 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px}
+#p{position:fixed;inset:0;z-index:20;background:#000;color:#fff;display:none;flex-direction:column;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+#p.on{display:flex}
+#pbar{display:flex;gap:8px;padding:12px max(16px,env(safe-area-inset-left,0px));justify-content:space-between}
+#pbar button{background:#222;color:#fff;border:1px solid #444}
+#ptxt{flex:1;overflow:auto;padding:12px max(20px,env(safe-area-inset-left,0px)) 40px;font:500 34px/1.5 var(--body);white-space:pre-wrap}
+</style>
+</head>
+<body>
+<main>
+<div class="kick">Jera Clinic · Terapia Skóry 360°</div>
+<h1>Plan nagrań: 3 rolki reklamowe</h1>
+<p class="lead">Wszystko, co potrzebne na dzień nagrań: tekst każdej rolki, gdzie stanąć, jakie gesty zrobić i jakie ujęcia zabiegu nagrać. Odhaczaj na bieżąco, strona zapamięta postęp na tym telefonie.</p>
+
+<section class="how intro"><h2>Zanim zaczniesz</h2><ul>
+<li><b>Najważniejsze jest pierwsze zdanie każdej rolki.</b> To ono zatrzymuje osobę, która przewija Instagram. Powiedz je z energią i bez pośpiechu, najlepiej 2–3 razy, wybierzemy najlepsze.</li>
+<li><b>Do rolek 2 i 3 nagraj po dwa początki</b> (hook 1 i hook 2). <b>Zakończenia nagrywasz tylko raz:</b> w rolce 1 dwie wersje (z wiadomością i z formularzem), które wstawimy też do rolki 2, a w rolce 3 osobne, świąteczne. W montażu wybierzemy wersję.</li>
+<li><b>Tekst nie musi być słowo w słowo.</b> Bez zmian zostają liczby (999 zł, 1200 zł, 14 miejsc, 3 godziny) i pierwsze zdanie.</li>
+<li><b>Przy hookach są wersje „do wyboru” z mocniejszym obrazem</b> (np. wysypane kosmetyki, puste pudełko). Zrób je, jeśli Ci wygodnie, nie są obowiązkowe.</li>
+<li><b>Fragmenty o zabiegu możesz nagrać jako sam głos.</b> W montażu położymy na nie ujęcia zabiegu.</li>
+<li><b>Ujęcia zabiegu nagrywasz raz</b> i użyjemy ich we wszystkich rolkach. Lista jest w zakładce „Ujęcia zabiegu”.</li>
+<li><b>Prosimy też o zdjęcia albo filmiki przed i po</b> (efekty u klientek). Jak je zrobić, jest w zakładce „Ujęcia zabiegu”, punkt 12.</li>
+<li>Gotowe pliki wrzuć do wspólnego folderu na Google Drive.</li></ul></section>
+
+<section class="how"><h2>Jak stać i nagrywać</h2><ul>
+<li>Telefon pionowo, na statywie, na wysokości oczu, ok. 1–1,5 m od Ciebie. Kadr od pasa w górę.</li>
+<li>Nagrywaj tylnym aparatem, ma lepszą jakość. Tekst możesz mieć na drugim telefonie albo tablecie tuż obok obiektywu (przycisk „Duży tekst”).</li>
+<li>Światło z okna przed Tobą albo z boku, nigdy za plecami. Przed nagraniem przetrzyj obiektyw.</li>
+<li>Mikrofon w dłoni albo przypinany. Cisza w tle, wyłączona muzyka.</li>
+<li>Patrz w obiektyw, nie na swój obraz na ekranie.</li>
+<li>Każde zdanie nagrywaj osobno, z 2 sekundami ciszy przed i po. Przy pomyłce powtórz całe zdanie od początku.</li></ul>
+<h2 style="margin-top:16px">Gdzie stanąć: miejsca A, B, C, D</h2><p style="margin:0;font-size:15px">To 4 miejsca w gabinecie, w których nagrywasz zdania do kamery. Przy każdej scenie niżej jest napisane, np. „Miejsce A”, gdzie wtedy stanąć. Dzięki zmianie miejsca tło w rolce się zmienia i film nie jest monotonny.</p>
+<div class="places">
+<div class="place"><b>Miejsce A</b> przy łóżku zabiegowym, kadr od pasa w górę</div>
+<div class="place"><b>Miejsce B</b> przy półce albo blacie z kosmetykami</div>
+<div class="place"><b>Miejsce C</b> przy choince albo lampkach (rolka 3)</div>
+<div class="place"><b>Miejsce D</b> przy lustrze w łuku albo w innym jasnym miejscu</div>
+</div></section>
+
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="bar"><div class="track"><div class="fill" id="fill"></div></div><div class="count"><span id="cnt"></span><span id="pct"></span></div></div>
+
+<section class="full" id="fullbox"><h2>Cały tekst do promptera</h2><p class="s">Cała rolka w jednym kawałku, razem z hookami i zakończeniami (jeśli są do nagrania w tej rolce). Skopiuj raz, wklej do promptera i nagrywaj po kolei.</p>
+<div class="fulltext" id="full"></div>
+<div class="row"><button type="button" class="acc" id="copyAll">Skopiuj cały tekst</button><button type="button" class="ghost" id="prAll">Duży tekst (prompter)</button></div></section>
+
+<div id="cards"></div>
+<div class="row"><button type="button" class="ghost" id="reset">Wyczyść odhaczenia tej zakładki</button></div>
+
+<section class="send"><h2>Daj znać, jak idzie</h2><p>Kliknij, a otworzy się WhatsApp z gotową wiadomością: co jest nagrane, a czego brakuje. Wybierasz tylko odbiorcę i wysyłasz.</p><div class="row"><a class="btn" id="wa" href="#" target="_blank" rel="noopener">Wyślij postęp na WhatsApp</a><button type="button" class="ghost" id="copyRep">Skopiuj raport</button></div><details class="rep"><summary>Podgląd raportu</summary><pre id="rep"></pre></details></section>
+</main>
+<div id="p" role="dialog" aria-label="Tekst do promptera"><div id="pbar"><button type="button" id="pminus">A−</button><button type="button" id="pplus">A+</button><button type="button" id="pclose">Zamknij</button></div><div id="ptxt"></div></div>
+<script>
+{
+const D={"R": {"r1": {"name": "Rolka 1", "sub": "Pełna terapia · ok. 60 s", "S": [{"id": "h", "tag": "Scena 1 · Hook", "t": "Pierwsze zdanie", "say": "Niemodlin, Opole, Brzeg, Nysa! Szukamy 14 kobiet, które mają dość zgadywania, co naprawdę pomoże ich skórze.", "tips": ["Miejsce A: przy łóżku zabiegowym, kadr od pasa w górę.", "Przy nazwach miast pokaż kolejne palce: Niemodlin, Opole, Brzeg, Nysa.", "Przy „14 kobiet” zrób mały krok w stronę kamery.", "Mów z energią, ale bez pośpiechu. To zdanie decyduje, czy ktoś obejrzy dalej."], "screen": "od 1. sekundy: 999 zł zamiast 1200 · badanie skóry gratis", "shots": ["Hook nagrany"], "alt": ["Wynik badania: trzymasz tablet albo telefon ekranem do siebie. Przy „dość zgadywania” odwracasz go do kamery i widać wynik komputerowego badania skóry.", "Wejście w kadr: wchodzisz z boku i mówisz pierwsze słowo już w ruchu."]}, {"id": "s2", "tag": "Scena 2 · Problem", "t": "Zabieg tu, zabieg tam", "say": "Bo zwykle wygląda to tak: jeden zabieg tu, drugi tam, a skóra dalej traci jędrność i pojawiają się nowe zmarszczki. Chcesz, aby Twoja twarz wyglądała na świeżą i wypoczętą, nawet bez makijażu?", "tips": ["To samo miejsce co hook.", "Przy „jeden zabieg tu” wskaż dłonią w jedną stronę, przy „drugi tam” w drugą.", "Przy pytaniu „Chcesz, aby Twoja twarz…” zrób mały krok w stronę kamery i uśmiechnij się."]}, {"id": "s3", "tag": "Scena 3 · Kim jestem i badanie", "t": "Jola, Jera Clinic", "say": "Jestem Jola z Jera Clinic w Niemodlinie i od [X] lat zajmuję się skórą. W Terapii Skóry 360 zaczynamy od komputerowego badania skóry. Sprawdzamy, czego jej brakuje i z czym warto popracować.", "tips": ["W miejsce [X] wstaw, ile lat pracujesz ze skórą.", "Pierwsze zdanie: miejsce D, przy lustrze w łuku. Uśmiechnij się przy swoim imieniu.", "Zdania o badaniu możesz nagrać jako sam głos, położymy na nie ujęcie badania."], "screen": "Jola · Jera Clinic, Niemodlin", "shots": ["Ujęcie 2: komputerowe badanie skóry", "Ujęcie 3: Jola z klientką przy wyniku"]}, {"id": "s4", "tag": "Scena 4 · Zabieg krok po kroku", "t": "Jedna wizyta, trzy godziny", "say": "Potem, na jednej trzygodzinnej wizycie zamiast kilku osobnych terminów: peeling, oczyszczanie wodorowe, mezoterapia mikroigłowa i maska. Na koniec, po kwalifikacji, naturalna fibryna bogatopłytkowa albo stymulator tkankowy. Preparaty i ostatni etap dostosowujemy indywidualnie do wyniku badania.", "tips": ["Ten fragment możesz nagrać jako sam głos, np. siedząc w ciszy przy biurku. W montażu położymy na niego ujęcia zabiegu.", "Mów wolniej niż zwykle, a nazwy zabiegów wypowiadaj wyraźnie.", "Na ekranie pojawią się napisy: peeling, oczyszczanie wodorowe, mezoterapia mikroigłowa, maska, fibryna albo stymulator."], "shots": ["Ujęcie 5: peeling kawitacyjny", "Ujęcie 4: oczyszczanie wodorem", "Ujęcie 6: mezoterapia mikroigłowa", "Ujęcie 7: nakładanie maski", "Ujęcie 11: fibryna albo stymulator (bez krwi w kadrze)"]}, {"id": "s5", "tag": "Scena 5 · Efekt", "t": "Co daje terapia", "say": "W kolejnych tygodniach skóra jest bardziej napięta i gładsza. Do domu wychodzisz z planem pielęgnacji i wreszcie wiesz, czego używać, a czego unikać.", "tips": ["Do kamery przy lustrze albo jako sam głos."], "shots": ["Ujęcie 9: klientka przed lustrem"]}, {"id": "s6", "tag": "Scena 6 · Oferta", "t": "999 zł zamiast 1200 zł", "say": "Cała terapia kosztuje teraz 999 zł zamiast 1200, a badanie skóry masz gratis. W tej cenie mamy tylko 14 miejsc.", "tips": ["Wróć do miejsca A, przy łóżku zabiegowym.", "Patrz prosto w obiektyw.", "Po „1200” zrób krótką pauzę.", "Przy „14 miejsc” wskaż dłonią w bok, tam pojawi się napis."], "screen": "999 zł zamiast 1200 zł · badanie skóry gratis · tylko 14 miejsc"}, {"id": "cta", "tag": "Zakończenie · dwie wersje", "t": "Dwa zakończenia", "say": "[ZAKOŃCZENIE A, wiadomość, główne]\nNapisz do nas teraz. Kliknij „Wyślij wiadomość” i zajmij miejsce, zanim się skończą.\n\n[ZAKOŃCZENIE B, formularz, na zapas]\nKliknij „Dowiedz się więcej”, zostaw numer i zajmij miejsce, zanim się skończą. Oddzwonimy z terminami.", "tips": ["Zakończenie A jest główne, bo reklama prowadzi do wiadomości. B nagraj na zapas, gdybyśmy później testowali formularz.", "Nagraj oba zakończenia jedno po drugim, w tym samym miejscu co hook.", "Przy słowie „Kliknij” wskaż palcem w dół, tam pod filmem jest przycisk.", "Na koniec uśmiechnij się i zostań w kadrze jeszcze 2 sekundy."], "shots": ["Zakończenie A nagrane", "Zakończenie B nagrane"]}]}, "r2": {"name": "Rolka 2", "sub": "Krem nie wystarcza", "S": [{"id": "h", "tag": "Scena 1 · Dwa hooki, jeden po drugim", "t": "Hook 1 i hook 2", "say": "[HOOK 1]\nKupujesz kolejny krem, serum, maseczkę, a w lustrze dalej nie widzisz żadnej poprawy?\n\n[HOOK 2]\nTwoja skóra może Ci powiedzieć, czego potrzebuje. Wystarczy jedno badanie.", "tips": ["Miejsce B: przy półce albo blacie z trzema kosmetykami (krem, serum, maseczka).", "Hook 1: przy „krem, serum, maseczkę” bierz je po kolei do ręki i odstawiaj.", "Przed „żadnej poprawy” spójrz prosto w kamerę i zrób krótką pauzę.", "Hook 2: miejsce D albo przy urządzeniu do badania skóry. Przy „jedno badanie” wskaż na urządzenie albo pokaż jeden palec."], "screen": "od 1. sekundy: 999 zł zamiast 1200 · badanie skóry gratis", "shots": ["Hook 1 nagrany", "Hook 2 nagrany"], "alt": ["Hook 1, kosmetyki na blat: odwracasz kosmetyczkę i na blat wysypuje się kilkanaście kremów i serum. Dopiero wtedy mówisz.", "Hook 1, rytm: na każde słowo „krem, serum, maseczkę” stawiasz jeden kosmetyk mocno na blacie, a przy „żadnej poprawy” rozkładasz ręce.", "Hook 2, wynik badania: trzymasz tablet ekranem do siebie i przy „czego potrzebuje” odwracasz go do kamery."]}, {"id": "s2", "tag": "Scena 2 · Kim jestem i dlaczego brak efektów", "t": "Kosmetyki w ciemno", "say": "Jestem Jola z Jera Clinic w Niemodlinie. Najczęstszy powód braku efektów, który widzę: kosmetyki wybierane w ciemno. A nawet najlepszy krem nie sięga tak głęboko jak zabieg.", "tips": ["Miejsce D: przy lustrze w łuku.", "Uśmiechnij się, gdy mówisz swoje imię.", "Mów spokojnie, jak do klientki na konsultacji."]}, {"id": "s3", "tag": "Scena 3 · Zabieg", "t": "Od badania do regeneracji", "say": "Dlatego w Terapii Skóry 360 zaczynamy od komputerowego badania skóry. Potem peeling, oczyszczanie wodorowe i mezoterapia mikroigłowa, która pobudza skórę od środka, a na koniec, po kwalifikacji, fibryna bogatopłytkowa albo stymulator tkankowy. Wszystko na jednej, trzygodzinnej wizycie.", "tips": ["Ten fragment możesz nagrać jako sam głos, np. siedząc w ciszy przy biurku. W montażu położymy na niego ujęcia zabiegu."], "shots": ["Ujęcie 2: komputerowe badanie skóry", "Ujęcie 5: peeling kawitacyjny", "Ujęcie 4: oczyszczanie wodorem", "Ujęcie 6: mezoterapia mikroigłowa", "Ujęcie 11: fibryna albo stymulator (bez krwi w kadrze)"]}, {"id": "s4", "tag": "Scena 4 · Efekt i plan", "t": "Co daje terapia", "say": "W kolejnych tygodniach możesz zauważyć, że skóra jest bardziej napięta i lepiej nawilżona. A do domu wychodzisz z planem pielęgnacji, więc wiesz, które kosmetyki mają sens, a na które szkoda pieniędzy.", "tips": ["Do kamery przy lustrze albo jako sam głos."], "shots": ["Ujęcie 9: klientka przed lustrem", "Ujęcie 3: Jola z klientką przy wyniku"]}, {"id": "s5", "tag": "Scena 5 · Oferta", "t": "999 zł zamiast 1200 zł", "say": "Cała terapia kosztuje 999 zł zamiast 1200, a badanie skóry masz gratis. W tej cenie mamy tylko 14 miejsc.", "tips": ["Miejsce A albo B, patrz prosto w obiektyw.", "Przy „14 miejsc” wskaż dłonią w bok, tam pojawi się napis."], "screen": "999 zł zamiast 1200 zł · badanie skóry gratis · tylko 14 miejsc"}, {"id": "cta", "tag": "Zakończenie", "t": "To samo co w rolce 1", "tips": ["Zakończenie jest takie samo jak w rolce 1. Nie nagrywasz go drugi raz, wstawimy je w montażu."]}]}, "r3": {"name": "Rolka 3", "sub": "Prezent dla siebie", "S": [{"id": "h", "tag": "Scena 1 · Dwa hooki, jeden po drugim", "t": "Hook 1 i hook 2", "say": "[HOOK 1]\nNajlepszy prezent na Gwiazdkę, jaki możesz sobie dać? Nie znajdziesz go pod choinką.\n\n[HOOK 2]\nW te święta nie zapomnij o osobie, o którą najczęściej zapominasz. O sobie.", "tips": ["Miejsce C: przy choince albo lampkach, w dłoni zapakowany prezent albo bon podarunkowy kliniki.", "Hook 1: przy „Nie znajdziesz go pod choinką” odłóż prezent i z uśmiechem pokręć głową. Z bonem: pokaż go do kamery przy „Najlepszy prezent”.", "Hook 2: to samo miejsce. Przed „O sobie” zrób pauzę, a potem wskaż palcem na kamerę."], "screen": "od 1. sekundy: 999 zł zamiast 1200 · badanie skóry gratis; do hooka: najlepszy prezent / dla siebie", "alt": ["Hook 1, puste pudełko: podnosisz prezent spod choinki, potrząsasz nim i otwierasz. Przy „nie znajdziesz go pod choinką” pokazujesz do kamery, że jest puste.", "Hook 2, bilecik: zbliżenie, jak piszesz na bileciku „dla mnie” i przyklejasz go na prezent. Przy „O sobie” podnosisz wzrok do kamery."], "shots": ["Hook 1 nagrany", "Hook 2 nagrany"]}, {"id": "s2", "tag": "Scena 2 · Emocja", "t": "A kiedy Twoja kolej?", "say": "Wszystkim kupujesz prezenty, o wszystkich pamiętasz. A kiedy Twoja kolej?", "tips": ["To samo miejsce przy choince.", "Przed „A kiedy Twoja kolej?” zrób krótką pauzę i powiedz to ciszej, ciepło."], "shots": ["Ujęcie 10: prezent albo bon podarunkowy na recepcji"]}, {"id": "s3", "tag": "Scena 3 · Kim jestem", "t": "Trzy godziny dla siebie", "say": "Jestem Jola z Jera Clinic w Niemodlinie. U nas dostajesz trzy godziny tylko dla siebie i swojej skóry, zanim zacznie się świąteczne zamieszanie.", "tips": ["Miejsce D: przy lustrze w łuku.", "Przy „trzy godziny” pokaż trzy palce."]}, {"id": "s4", "tag": "Scena 4 · Zabieg", "t": "Od badania do regeneracji", "say": "Terapia Skóry 360: od komputerowego badania skóry, przez mezoterapię, po fibrynę bogatopłytkową albo stymulator tkankowy, dobrane do wyniku badania.", "tips": ["Ten fragment możesz nagrać jako sam głos, np. siedząc w ciszy przy biurku. W montażu położymy na niego ujęcia zabiegu."], "shots": ["Ujęcie 2: komputerowe badanie skóry", "Ujęcie 6: mezoterapia mikroigłowa", "Ujęcie 11: fibryna albo stymulator (bez krwi w kadrze)"]}, {"id": "s5", "tag": "Scena 5 · Efekt", "t": "Promiennie na święta", "say": "W kolejnych tygodniach skóra jest bardziej napięta i gładsza, akurat żebyś wyglądała promiennie na rodzinnych spotkaniach.", "tips": ["Do kamery przy lustrze, z uśmiechem."], "shots": ["Ujęcie 9: klientka przed lustrem"]}, {"id": "s6", "tag": "Scena 6 · Oferta", "t": "999 zł zamiast 1200 zł", "say": "Twoja inwestycja to 999 zł zamiast 1200, a badanie skóry masz gratis.", "tips": ["Wróć do choinki (miejsce C), patrz prosto w obiektyw."], "screen": "999 zł zamiast 1200 zł · badanie skóry gratis"}, {"id": "cta", "tag": "Zakończenie · dwie wersje", "t": "Dwa zakończenia", "say": "[ZAKOŃCZENIE A, wiadomość, główne]\nKliknij „Wyślij wiadomość” i zarezerwuj jedno z 14 miejsc jeszcze przed świętami.\n\n[ZAKOŃCZENIE B, formularz, na zapas]\nKliknij „Dowiedz się więcej”, zostaw numer, a oddzwonimy i zarezerwujemy jedno z 14 miejsc jeszcze przed świętami.", "tips": ["Zakończenie A jest główne, bo reklama prowadzi do wiadomości. B nagraj na zapas, gdybyśmy później testowali formularz.", "Nagraj oba zakończenia jedno po drugim, w tym samym miejscu co hook.", "Przy słowie „Kliknij” wskaż palcem w dół, tam pod filmem jest przycisk.", "Na koniec uśmiechnij się i zostań w kadrze jeszcze 2 sekundy."], "shots": ["Zakończenie A nagrane", "Zakończenie B nagrane"]}]}}, "SHOTS": [["1", "Wejście i recepcja", "Szyld i drzwi kliniki z zewnątrz, potem recepcja.", "Idź powoli z telefonem przez drzwi do środka. Drugie ujęcie: sama recepcja, telefon nieruchomo."], ["2", "Komputerowe badanie skóry", "Urządzenie robi zdjęcie twarzy klientki, wynik pojawia się na ekranie.", "Jedno ujęcie z boku, gdy urządzenie jest przy twarzy, i jedno zbliżenie ekranu z wynikiem."], ["3", "Konsultacja przy wyniku", "Jola i klientka patrzą razem na wynik badania.", "Jola wskazuje coś na ekranie albo w karcie i rozmawia z klientką. Nagraj z boku, obie twarze w kadrze."], ["4", "Oczyszczanie wodorem", "Głowica generatora wodoru przesuwana po twarzy.", "Zbliżenie dłoni w rękawiczkach z głowicą i osobno samo urządzenie."], ["5", "Peeling kawitacyjny", "Metalowa szpatułka urządzenia przesuwana po wilgotnej skórze.", "Zbliżenie szpatułki na policzku. Jeśli widać mgiełkę wody, nagraj ją z bliska, dobrze wygląda w kadrze."], ["6", "Mezoterapia mikroigłowa", "Urządzenie prowadzone po skórze dłonią w rękawiczce.", "Z boku albo z odległości ok. 1 metra. Bez zbliżenia na igły i bez zaczerwienionej skóry."], ["7", "Maska", "Nakładanie maski pędzelkiem.", "Zbliżenie pędzelka na twarzy, spokojne ruchy."], ["8", "Klientka odpoczywa", "Klientka leży w masce albo po zabiegu, oczy zamknięte.", "Kilka sekund bez ruchu telefonu. Spokojna twarz z góry albo z boku."], ["9", "Klientka przed lustrem", "Klientka ogląda skórę w lustrze i się uśmiecha.", "Najlepiej po kilku dniach, gdy skóra nie jest już zaczerwieniona. Może dotknąć dłonią policzka."], ["10", "Coś świątecznego", "Choinka, lampki, zapakowany prezent albo bon podarunkowy kliniki na recepcji (do rolki 3).", "Kilka spokojnych ujęć, w tym jedno z prezentem albo bonem w dłoni Joli."], ["11", "Fibryna albo stymulator", "Przygotowanie preparatu i stanowiska.", "Wirówka w pracy, dłonie w rękawiczkach przy przygotowaniu. Bez krwi i bez wkłucia w kadrze."], ["12", "Zdjęcia i filmiki przed i po", "Efekty terapii u klientek: zdjęcia albo krótkie filmiki twarzy przed zabiegiem i po kilku tygodniach.", "Przed i po w tym samym miejscu, przy tym samym świetle (najlepiej dzienne z okna), z tej samej odległości, bez makijażu: na wprost i z obu boków. Filmik: klientka powoli obraca głowę z lewa na prawo. „Po” najlepiej po 3–4 tygodniach, nie zaraz po zabiegu, bo skóra może być wtedy zaczerwieniona. Jeśli macie już takie zdjęcia od wcześniejszych klientek, też je podeślijcie. Zawsze z pisemną zgodą klientki na użycie w reklamie."]]};
+const R=D.R,SHOTS=D.SHOTS;
+const TABS=Object.keys(R).concat(["u"]);
+const mem={};
+function gget(k){try{const v=localStorage.getItem(k);if(v!==null)return v}catch(e){}return mem[k]===undefined?null:mem[k]}
+function gset(k,v){mem[k]=v;try{localStorage.setItem(k,v)}catch(e){}}
+function esc(x){return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;")}
+function scenes(k){return k==="u"?SHOTS.map(function(s){return {id:"u"+s[0],t:s[1],shots:[]}}):R[k].S}
+const B32="0123456789abcdefghijklmnopqrstuv";let hT=null;
+function allKeys(){const a=[];TABS.forEach(function(k){scenes(k).forEach(function(sc){a.push([k,sc.id]);(sc.shots||[]).forEach(function(x,i){a.push([k,sc.id+"-"+i])})})});return a}
+let cur="r1",st={};
+function stateOf(k){if(k===cur)return st;try{return JSON.parse(gget("jera-"+k)||"{}")}catch(e){return {}}}
+function encodeAll(){const keys=allKeys(),cache={};let bits="";keys.forEach(function(p){if(!cache[p[0]])cache[p[0]]=stateOf(p[0]);bits+=cache[p[0]][p[1]]?"1":"0"});let out="";for(let i=0;i<bits.length;i+=5){let c=bits.slice(i,i+5);while(c.length<5)c+="0";out+=B32.charAt(parseInt(c,2))}return out}
+function restoreFromHash(){
+  const m=/^#z-([0-9a-v]+)$/.exec(location.hash||"");if(!m)return;
+  const keys=allKeys();let bits="";for(let i=0;i<m[1].length;i++){const v=B32.indexOf(m[1].charAt(i));if(v<0)return;bits+=("00000"+v.toString(2)).slice(-5)}
+  const per={};keys.forEach(function(p,i){per[p[0]]=per[p[0]]||{};if(bits.charAt(i)==="1")per[p[0]][p[1]]=true});
+  Object.keys(per).forEach(function(k){let c2;try{c2=JSON.parse(gget("jera-"+k)||"{}")}catch(e){c2={}}Object.keys(per[k]).forEach(function(x){c2[x]=true});gset("jera-"+k,JSON.stringify(c2))});
+}
+function schedHash(){clearTimeout(hT);hT=setTimeout(function(){try{history.replaceState(null,"","#z-"+encodeAll())}catch(e){try{location.hash="z-"+encodeAll()}catch(e2){}}},500)}
+function load(){try{st=JSON.parse(gget("jera-"+cur)||"{}")}catch(e){st={}}}
+function save(){gset("jera-"+cur,JSON.stringify(st));schedHash()}
+function sc(id){return R[cur].S.filter(function(s){return s.id===id})[0]}
+function fullText(){return R[cur].S.filter(function(s){return s.say}).map(function(s){return s.say}).join("\n\n")}
+function tabName(k){return k==="u"?"Ujęcia zabiegu":R[k].name}
+function tabs(){
+  document.getElementById("tabs").innerHTML=TABS.map(function(k){const sub=k==="u"?"nagrać raz, do wszystkich":R[k].sub;return '<button type="button" class="tab" role="tab" data-tab="'+k+'" aria-selected="'+(k===cur)+'">'+esc(tabName(k))+'<small>'+esc(sub)+'</small></button>'}).join("");
+}
+function render(){
+  load();tabs();
+  let out="";
+  if(cur==="u"){
+    document.getElementById("fullbox").style.display="none";
+    out=SHOTS.map(function(s){return '<section class="card shot" id="card-u'+s[0]+'"><div class="head"><label><input type="checkbox" data-k="u'+s[0]+'" data-main="1"><span class="num">'+esc(s[0])+'</span><span><h3 class="t">'+esc(s[1])+'</h3></span></label></div><p><b>Jak to wygląda:</b> '+esc(s[2])+'</p><p><b>Jak nagrać:</b> '+esc(s[3])+'</p></section>'}).join("");
+    out='<section class="how"><h2>Zasady dla ujęć zabiegu</h2><ul><li>Każde ujęcie 5–10 sekund, telefon nieruchomo albo bardzo powolny ruch.</li><li>Bez zbliżeń igły, krwi i zaczerwienionej skóry.</li><li>Klientka w kadrze tylko wtedy, gdy zgodziła się na udział w reklamie.</li><li>Pionowo, przy dobrym świetle, z przetartym obiektywem.</li></ul></section>'+out;
+  }else{
+    document.getElementById("fullbox").style.display="";
+    R[cur].S.forEach(function(s){
+      const sh=(s.shots||[]).map(function(x,i){return '<li><label><input type="checkbox" data-k="'+s.id+'-'+i+'"><span>'+esc(x)+'</span></label></li>'}).join("");
+      const tips=(s.tips||[]).map(function(x){return "<li>"+esc(x)+"</li>"}).join("");
+      out+='<section class="card" id="card-'+s.id+'"><div class="head"><label><input type="checkbox" data-k="'+s.id+'" data-main="1"><span><span class="tag">'+esc(s.tag)+'</span><h3 class="t">'+esc(s.t)+'</h3></span></label></div>'
+      +(s.say?'<div class="say">'+esc(s.say)+'</div><div class="row"><button type="button" class="acc" data-copy="'+s.id+'">Skopiuj tekst</button><button type="button" class="ghost" data-pr="'+s.id+'">Duży tekst</button></div>':'')
+      +(tips?'<h4>Co robisz</h4><ul>'+tips+'</ul>':'')+(s.alt?'<div class="alt"><h4>Do wyboru: mocniejszy obraz na start</h4><p>Jeśli Ci wygodnie, zamiast zwykłego startu możesz zrobić jedną z tych wersji. Nie musisz.</p><ul>'+s.alt.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')+(s.screen?'<div class="screen">'+esc(s.screen)+'</div>':'')
+      +(sh?'<h4>Do odhaczenia</h4><ul class="shots">'+sh+'</ul>':'')+'</section>';
+    });
+    document.getElementById("full").textContent=fullText();
+  }
+  document.getElementById("cards").innerHTML=out;
+  [].slice.call(document.querySelectorAll("#cards input[type=checkbox]")).forEach(function(b){b.checked=!!st[b.dataset.k];b.addEventListener("change",function(){st[b.dataset.k]=b.checked;save();upd()})});
+  upd();
+}
+function upd(){
+  const bx=[].slice.call(document.querySelectorAll("#cards input[type=checkbox]")),n=bx.filter(function(b){return b.checked}).length,t=bx.length;
+  document.getElementById("fill").style.width=(t?n/t*100:0)+"%";
+  document.getElementById("cnt").textContent=tabName(cur)+": "+n+" z "+t+" gotowe";
+  document.getElementById("pct").textContent=Math.round(t?n/t*100:0)+"%";
+  scenes(cur).forEach(function(s){const m=document.querySelector('[data-k="'+s.id+'"]');const c=document.getElementById("card-"+s.id);if(c)c.classList.toggle("done",!!(m&&m.checked))});
+  updRep();
+}
+function repText(){
+  const lines=["Postęp nagrań, Jera Clinic"];
+  TABS.forEach(function(k){
+    const s2=stateOf(k);let tot=0,done=0;const miss=[];
+    scenes(k).forEach(function(sc){const t=1+(sc.shots||[]).length;let d=s2[sc.id]?1:0;(sc.shots||[]).forEach(function(x,i){if(s2[sc.id+"-"+i])d++});tot+=t;done+=d;if(d<t)miss.push(sc.t)});
+    lines.push("",tabName(k)+": "+done+" z "+tot+(done===tot?" (gotowe)":""));
+    if(miss.length&&done<tot)lines.push("Brakuje: "+miss.join(", "));
+  });
+  return lines.join("\n");
+}
+function updRep(){const t=repText();document.getElementById("rep").textContent=t;document.getElementById("wa").href="https://wa.me/?text="+encodeURIComponent(t)}
+function flash(b,txt){const o=b.textContent;b.textContent=txt||"Skopiowane";setTimeout(function(){b.textContent=o},1400)}
+function copy(txt,btn){
+  function fb(){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy")}catch(e){}document.body.removeChild(ta);flash(btn)}
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(txt).then(function(){flash(btn)},fb)}else fb()}catch(e){fb()}
+}
+function pr(txt){document.getElementById("ptxt").textContent=txt;document.getElementById("p").classList.add("on")}
+document.addEventListener("click",function(e){
+  const t=e.target.closest("[data-tab]");if(t){cur=t.dataset.tab;gset("jera-tab",cur);render();window.scrollTo({top:document.getElementById("tabs").offsetTop-8});return}
+  const c=e.target.closest("[data-copy]");if(c){copy(sc(c.dataset.copy).say,c);return}
+  const p=e.target.closest("[data-pr]");if(p){pr(sc(p.dataset.pr).say)}
+});
+document.getElementById("copyRep").onclick=function(){copy(repText(),this)};
+document.getElementById("copyAll").onclick=function(){copy(fullText(),this)};
+document.getElementById("prAll").onclick=function(){pr(fullText())};
+let fs=34;function setfs(){document.getElementById("ptxt").style.fontSize=fs+"px"}
+document.getElementById("pplus").onclick=function(){fs=Math.min(64,fs+4);setfs()};
+document.getElementById("pminus").onclick=function(){fs=Math.max(20,fs-4);setfs()};
+document.getElementById("pclose").onclick=function(){document.getElementById("p").classList.remove("on")};
+document.getElementById("reset").onclick=function(){st={};save();render()};
+restoreFromHash();
+cur=gget("jera-tab")||"r1";if(TABS.indexOf(cur)<0)cur="r1";
+render();
+}
+</script>
+</body>
+</html>
